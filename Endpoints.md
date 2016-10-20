@@ -30,6 +30,9 @@ POST /friendrequest
 - return ok
 - see examples
 
+POST /login
+- send token stuff
+
 
 
 
