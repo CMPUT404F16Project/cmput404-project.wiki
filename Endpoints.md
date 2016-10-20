@@ -4,10 +4,25 @@ GET /posts/
 GET /posts/<postID>
 - return single post
 
-GET post/<postID>/comments?page=4&size=40
+GET posts/<postID>/comments?page=4&size=40
 - return comments of specific post
 - supports paging and size
 
+DELETE posts/<postID>
+- delete specific post
+
+POST /posts/
+- send post data
+
+PUT /posts/
+- editing
+
+
+POST /author/
+- create user
+
+PUT /author/
+- edit details and stuff
 
 GET /author/posts?page=4&size=50
 - return posts for page 4 given size 50
