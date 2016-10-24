@@ -1,3 +1,4 @@
+More details, please refer [here](https://github.com/abramhindle/CMPUT404-project-socialdistribution/blob/master/example-article.json)
 ####GET /posts/
 - return list of all public posts
 
@@ -177,7 +178,7 @@
 
 ----
 
-####GET /friends/<AuthorID>
+####GET /friends/\<AuthorID\>
 - return friends for specific author
 
 <details>
@@ -198,7 +199,7 @@
 
 ----
 
-####GET /friends/<authorid1>/<authorid2>
+####GET /friends/\<authorid1\>/\<authorid2\>
 - return true if both authors are friends
 
 <details>
@@ -224,7 +225,7 @@
 </details>
 ----
 
-####POST /friends/<AuthorID>
+####POST /friends/\<AuthorID\>
 - send list of people who you think are friends
 - return a list of people who are actually friends
 
