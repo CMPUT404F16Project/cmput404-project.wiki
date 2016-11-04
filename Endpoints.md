@@ -272,9 +272,10 @@ More details, please refer [here](https://github.com/abramhindle/CMPUT404-projec
 - see examples
 
 <details>
-  <summary>Example Response</summary>
+  <summary>Example Request</summary>
   <p>
 ````
+- send friend request
 {
 	"query":"friendrequest",
 	"author": {
@@ -291,6 +292,31 @@ More details, please refer [here](https://github.com/abramhindle/CMPUT404-projec
 		"url":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e"
 	}
 }
+
+- receive friend request
+{
+	"query":"friendresponse",
+	"author": {
+	    # UUID
+		"id":"de305d54-75b4-431b-adb2-eb6b9e546013"
+	},
+	"friend": {
+	    # UUID
+		"id":"de305d54-75b4-431b-adb2-eb6b9e637281"
+	},
+        "accepted" : true
+}
+
+- unfriend
+{
+        "query" : "unfriend",
+        "author": {
+		"id" : "de305d54-75b4-431b-adb2-eb6b9e546013"
+        },	
+        "friend": {
+		"id" : "de305d54-75b4-431b-adb2-eb6b9e637281"
+        }
+}        
 ````
   </p>
 </details>
