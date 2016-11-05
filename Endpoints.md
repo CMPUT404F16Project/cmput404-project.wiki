@@ -1,4 +1,3 @@
-More details, please refer [here](https://github.com/abramhindle/CMPUT404-project-socialdistribution/blob/master/example-article.json)
 # Posts API
 ####GET /posts/
 - return list of all public posts
@@ -6,7 +5,7 @@ More details, please refer [here](https://github.com/abramhindle/CMPUT404-projec
 <details>
   <summary>Example Response (Click to expand -- not work on FF version < 49)</summary>
   <p>
-````
+```json
 {
 	"query": "posts",
 	# GET to http://service/posts
@@ -96,7 +95,7 @@ More details, please refer [here](https://github.com/abramhindle/CMPUT404-projec
 		}
 	]
 }
-````
+```
   </p>
 </details>
 
@@ -108,7 +107,7 @@ More details, please refer [here](https://github.com/abramhindle/CMPUT404-projec
 <details>
   <summary>Example Response (Click to expand -- not work on FF version < 49)</summary>
   <p>
-````
+```json
 {
     "posts": {
         "id": "4f9bb155-74ed-416d-8098-83d126cd8fdb",
@@ -134,7 +133,7 @@ More details, please refer [here](https://github.com/abramhindle/CMPUT404-projec
         "comments": []
     }
 }
-````
+```
   </p>
 </details>
 
@@ -149,18 +148,18 @@ More details, please refer [here](https://github.com/abramhindle/CMPUT404-projec
 <details>
   <summary>Example Request</summary>
   <p>
-````
+```html
 GET /posts/?page=1&size=3 HTTP/1.1
 
 Authorization: Basic MTp0ZXN0MTIz
-````
+```
   </p>
  </details>
 
 <details>
   <summary>Example Response</summary>
   <p>
-````
+```json
 {
     "count": 18,
     "posts": [
@@ -239,7 +238,7 @@ Authorization: Basic MTp0ZXN0MTIz
     "size": 10,
     "previous": null
 }
-````
+```
   </p>
 </details>
 
@@ -252,10 +251,10 @@ Authorization: Basic MTp0ZXN0MTIz
 <details>
   <summary>Example Request for DELELTE /posts/<\postID\></summary>
   <p>
-````
+```html
 DELETE /posts/f460d8c3-146b-4345-a445-feed98b0ac82/ HTTP/1.1
 Authorization: Basic MTp0ZXN0MTIz
-````
+```
   </p>
 </details>
 ----
@@ -267,7 +266,7 @@ Authorization: Basic MTp0ZXN0MTIz
 <details>
   <summary>Example Request for POST /posts/</summary>
   <p>
-````
+```json
 // HEADERS: 
 
 POST /posts/ HTTP/1.1
@@ -283,7 +282,7 @@ Authorization: Basic MTp0ZXN0MTIz
     "visibility": "PUBLIC" // ["PUBLIC", "PRIVATE", "SERVERONLY", "FRIENDS", "FOAF"]
     "content_type": "text/plain" // or "text/markdown"
 }
-````
+```
   </p>
 </details>
 
@@ -296,7 +295,7 @@ Authorization: Basic MTp0ZXN0MTIz
 <details>
   <summary>Example Request for POST /posts/</summary>
   <p>
-````
+```json
 // HEADERS: 
 
 PUT /posts/6f6959ab-96dc-4c7d-8169-3ae6cc090513 HTTP/1.1
@@ -312,7 +311,7 @@ Authorization: Basic MTp0ZXN0MTIz //
     "visibility": "PUBLIC" // ["PUBLIC", "PRIVATE", "SERVERONLY", "FRIENDS", "FOAF"]
     "content_type": "text/markdown" // or "text/plain"
 }
-````
+```json
   </p>
 </details>
 ----
@@ -324,7 +323,7 @@ Authorization: Basic MTp0ZXN0MTIz //
 <details>
   <summary>Example Request</summary>
   <p>
-````
+```json
 POST /author/ HTTP/1.1
 
 {
@@ -337,7 +336,7 @@ POST /author/ HTTP/1.1
   host: "http://localhost:8080" //**required**
   github_username: "ulicenix"
 }
-````
+```
   </p>
 </details>
 
@@ -349,7 +348,7 @@ POST /author/ HTTP/1.1
 <details>
   <summary>Example Request</summary>
   <p>
-````
+```json
 PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 
 {
@@ -362,7 +361,7 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
   host: "http://localhost:8080" //**required**
   github_username: "ulicenix"
 }
-````
+```
   </p>
 </details>
 ----
@@ -373,7 +372,7 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 <details>
   <summary>Example Request Header</summary>
   <p>
-````
+```json
 PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 
 {
@@ -386,14 +385,14 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
   host: "http://localhost:8080" //**required**
   github_username: "ulicenix"
 }
-````
+```
   </p>
 </details>
 
 <details>
-  <summary>Example Respons</summary>
+  <summary>Example Response</summary>
   <p>
-````
+```json
 PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 
 {
@@ -406,7 +405,7 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
   host: "http://localhost:8080" //**required**
   github_username: "ulicenix"
 }
-````
+```
   </p>
 </details>
 ----
@@ -422,7 +421,7 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 <details>
   <summary>Example Response</summary>
   <p>
-````
+```json
 {
 	"query":"friends",
 	# Array of Author UUIDs
@@ -431,7 +430,7 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 		"ae345d54-75b4-431b-adb2-fb6b9e547891"
 	]
 }
-````
+```
   </p>
 </details>
 
@@ -443,7 +442,7 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 <details>
   <summary>Example Response</summary>
   <p>
-````
+```json
 # Ask if 2 authors are friends
 # GET http://service/friends/<authorid1>/<authorid2>
 # where authorid1 = de305d54-75b4-431b-adb2-eb6b9e546013
@@ -457,7 +456,7 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
     ],
     "friends": false
 }
-````
+```
   </p>
 </details>
 ----
@@ -470,18 +469,18 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
   <summary>Example Request Body and Response</summary>
   <h5>Request</h5>
   <p>
-````
+```json
 {
     "authors": [
         "92bf6602-aa10-4707-91fd-d181c3c4dad5"
     ],
     "query": "friends"
 }
-````
+```
   </p>
   <h5>Response</h5>
   <p>
-````
+```json
 {
 	"query":"friends",
  	"author":"9de17f29c12e8f97bcbbd34cc908f1baba40658e",
@@ -492,7 +491,7 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 		"..."
   	]
 }
-````
+```
   </p>
 </details>
 ----
@@ -505,7 +504,7 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 <details>
   <summary>Example Request</summary>
   <p>
-````
+```json
 - send friend request
 {  
    "query":"friendrequest",
@@ -551,7 +550,7 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
       "host":"https://api-bloggyblog404.herokuapp.com/"
    }
 }     
-````
+```
   </p>
 </details>
 
@@ -559,16 +558,15 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 
 ####POST /login
 - Send authentication credentials and receive author
-- **Basic Auth** is required 
 
 <details>
   <summary>Example Request</summary>
   <p>
-````
+```html
 POST /login
 Authorization: Basic a3Q6a3Q=
 
-````
+```
   </p>
 </details>
 ----
@@ -576,7 +574,7 @@ Authorization: Basic a3Q6a3Q=
 <details>
   <summary>Example Response</summary>
   <p>
-````
+```json
 {  
    "author":{  
       "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf",
@@ -596,13 +594,7 @@ Authorization: Basic a3Q6a3Q=
    }
 }
 
-````
+```
   </p>
 </details>
 ----
-
-
-
-
-
-
