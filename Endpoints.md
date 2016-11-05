@@ -449,14 +449,13 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 # where authorid1 = de305d54-75b4-431b-adb2-eb6b9e546013
 # where authorid2 = ae345d54-75b4-431b-adb2-fb6b9e547891
 # responds with:
-{	"query":"friends",
-        # Array of Author UUIDs
-        "authors":[
-            "de305d54-75b4-431b-adb2-eb6b9e546013",
-            "ae345d54-75b4-431b-adb2-fb6b9e547891"
-        ],
-        # boolean true or false
-        "friends": true
+{
+    "query": "friends",
+    "authors": [
+        "80104571-72b5-49d2-a6c1-fa02e28e91cf",
+        "725abd17-150c-4496-8d64-98b6c5ebb9f8"
+    ],
+    "friends": false
 }
 ````
   </p>
@@ -473,16 +472,10 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
   <p>
 ````
 {
-	"query":"friends",
-	"author":"<authorid>",
-	# Array of Author UUIDs
-	"authors": [
-	    "de305d54-75b4-431b-adb2-eb6b9e546013",
-		"ae345d54-75b4-431b-adb2-fb6b9e547891",
-		"...",
-		"...",
-		"..."
-  	]
+    "authors": [
+        "92bf6602-aa10-4707-91fd-d181c3c4dad5"
+    ],
+    "query": "friends"
 }
 ````
   </p>
@@ -514,47 +507,50 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
   <p>
 ````
 - send friend request
-{
-	"query":"friendrequest",
-	"author": {
-	    # UUID
-		"id":"de305d54-75b4-431b-adb2-eb6b9e546013",
-		"host":"http://127.0.0.1:5454/",
-		"displayName":"Greg Johnson"
-	},
-	"friend": {
-	    # UUID
-		"id":"de305d54-75b4-431b-adb2-eb6b9e637281",
-		"host":"http://127.0.0.1:5454/",
-		"displayName":"Lara Croft",
-		"url":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e"
-	}
+{  
+   "query":"friendrequest",
+   "author":{  
+      "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf",
+      "displayName":"kt",
+      "host":"http://127.0.0.1:8000/"
+   },
+   "friend":{  
+      "id":"725abd17-150c-4496-8d64-98b6c5ebb9f8",
+      "displayName":"test",
+      "host":"https://api-bloggyblog404.herokuapp.com/admin/web_api/author/add/"
+   }
 }
 
 - receive friend request
-{
-	"query":"friendresponse",
-	"author": {
-	    # UUID
-		"id":"de305d54-75b4-431b-adb2-eb6b9e546013"
-	},
-	"friend": {
-	    # UUID
-		"id":"de305d54-75b4-431b-adb2-eb6b9e637281"
-	},
-        "accepted" : true
+{  
+   "query":"friendresponse",
+   "author":{  
+      "id":"92bf6602-aa10-4707-91fd-d181c3c4dad5",
+      "displayName":"aliceonheroku",
+      "host":"https://api-bloggyblog404.herokuapp.com/"
+   },
+   "friend":{  
+      "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf",
+      "displayName":"kt",
+      "host":"http://127.0.0.1:8000/"
+   },
+   "accepted":"true"
 }
 
 - unfriend
-{
-        "query" : "unfriend",
-        "author": {
-		"id" : "de305d54-75b4-431b-adb2-eb6b9e546013"
-        },	
-        "friend": {
-		"id" : "de305d54-75b4-431b-adb2-eb6b9e637281"
-        }
-}        
+{  
+   "query":"unfriend",
+   "author":{  
+      "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf",
+      "displayName":"kt",
+      "host":"http://127.0.0.1:8000/"
+   },
+   "friend":{  
+      "id":"92bf6602-aa10-4707-91fd-d181c3c4dad5",
+      "displayName":"aliceonheroku",
+      "host":"https://api-bloggyblog404.herokuapp.com/"
+   }
+}     
 ````
   </p>
 </details>
