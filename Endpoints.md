@@ -1,23 +1,23 @@
 **Table of Contents** 
-- [Posts API](#posts-api)
-  - [GET /posts/](#get-posts)
-  - [GET /posts/<postID>](#get-posts)
-  - [GET /posts/<postID>/comments?page=4&size=40](#)
-  - [DELETE /posts/](#)
-  - [POST /posts/](#)
-  - [PUT /posts/<postID>](#)
-- [Author API](#)
-  - [POST /author/](#)
-  - [PUT /author/<authorID>](#)
-  - [GET /author/posts?page=1&size=2](#)
-  - [GET /author/](#)
-- [Friends API](#)
-  - [GET /friends/<AuthorID>](#)
-  - [GET /friends/<authorid1>/<authorid2>](#)
-  - [POST /friends/<AuthorID>](#)
-  - [POST /friendrequest](#)
-- [Authorization API](#)
-  - [POST /login](#)
+- **[Posts API](#posts-api)**
+  - GET /posts/
+  - GET /posts/<postID>
+  - GET /posts/<postID>/comments?page=4&size=40
+  - DELETE /posts/
+  - POST /posts/
+  - PUT /posts/<postID>
+- **[Author API](#author-api)**
+  - POST /author/
+  - PUT /author/<authorID>
+  - GET /author/posts?page=1&size=2
+  - GET /author/)
+- **[Friends API](#friends-api)**
+  - GET /friends/<AuthorID>
+  - GET /friends/<authorid1>/<authorid2>
+  - POST /friends/<AuthorID>
+  - POST /friendrequest
+- **[Authorization API](#authorization-api)**
+  - POST /login
 
 # Posts API
 ####GET /posts/
