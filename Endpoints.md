@@ -559,6 +559,7 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 
 ####POST /login
 - Send authentication credentials and receive author
+- **Basic Auth** is required 
 
 <details>
   <summary>Example Request</summary>
