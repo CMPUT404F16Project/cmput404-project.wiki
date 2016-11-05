@@ -1,4 +1,5 @@
 More details, please refer [here](https://github.com/abramhindle/CMPUT404-project-socialdistribution/blob/master/example-article.json)
+# Posts API
 ####GET /posts/
 - return list of all public posts
 
@@ -104,37 +105,139 @@ More details, please refer [here](https://github.com/abramhindle/CMPUT404-projec
 ####GET /posts/\<postID\>
 - return single post
 
+<details>
+  <summary>Example Response (Click to expand -- not work on FF version < 49)</summary>
+  <p>
+````
+{
+    "posts": {
+        "id": "4f9bb155-74ed-416d-8098-83d126cd8fdb",
+        "title": "123213",
+        "source": "http://localhost:8000/",
+        "origin": "http://localhost:8000/posts/4f9bb155-74ed-416d-8098-83d126cd8fdb",
+        "description": "123213",
+        "content": "123213",
+        "category": "123213",
+        "author": {
+            "id": "7ac13bbe-80c4-4956-b1ab-fdc2f715cf82",
+            "displayName": "1",
+            "first_name": "Alice",
+            "last_name": "WU",
+            "email": "alice@Gmail.com",
+            "bio": "whxaxes",
+            "host": "http://localhost:8000/",
+            "github_username": "ulicenix"
+        },
+        "visibility": "PUBLIC",
+        "publish_time": "2016-11-04T06:21:24.386838Z",
+        "content_type": "text/markdown",
+        "comments": []
+    }
+}
+````
+  </p>
+</details>
+
+
 ----
 
 ####GET /posts/\<postID\>/comments?page=4&size=40
-- return comments of specific post
+- return comments of specific post (**sorry, but comments are not supported by v1**)
 - supports paging and size
+- **Basic Auth** is required 
+
+<details>
+  <summary>Example Request</summary>
+  <p>
+````
+GET /posts/?page=1&size=3 HTTP/1.1
+
+Authorization: Basic MTp0ZXN0MTIz
+````
+  </p>
+ </details>
 
 <details>
   <summary>Example Response</summary>
   <p>
 ````
 {
-	"query": "comments",
-        # comments about the post
-        # return a maximum number of comments
-        # A list of posts
-    	"count": 1023,
-    	"size": 50,
-    	# Do not return next if last page
-        "next": "http://service/posts/{post_id}/comments?page=5",
-    	# Do not return previous if page is 0.
-    	"previous": "http://service/posts/{post_id}/comments?page=3",
-        "comments":[{
-        	"author":{
-                	"id":"8d919f29c12e8f97bcbbd34cc908f19ab9496989",
-                	"host":"http://127.0.0.1:5454/",
-                	"displayName":"Greg"
-        	},
-        	"comment":"Sick Olde English"
-       		"pubDate":"Fri Jan  3 15:50:40 MST 2014",
-                "guid":"5471fe89-7697-4625-a06e-b3ad18577b72"
-        }]
+    "count": 18,
+    "posts": [
+        {
+            "id": "f460d8c3-146b-4345-a445-feed98b0ac82",
+            "title": "213123123 -- updated again",
+            "source": "http://localhost:8000/",
+            "origin": "http://localhost:8000/posts/f460d8c3-146b-4345-a445-feed98b0ac82",
+            "description": "1",
+            "content": "12312321",
+            "category": "1",
+            "author": {
+                "id": "7ac13bbe-80c4-4956-b1ab-fdc2f715cf82",
+                "displayName": "1",
+                "first_name": "Alice",
+                "last_name": "WU",
+                "email": "alice@Gmail.com",
+                "bio": "whxaxes",
+                "host": "http://localhost:8000/",
+                "github_username": "ulicenix"
+            },
+            "visibility": "PUBLIC",
+            "publish_time": "2016-11-05T00:46:26.789607Z",
+            "content_type": "text/plain",
+            "comments": []
+        },
+        {
+            "id": "4f9bb155-74ed-416d-8098-83d126cd8fdb",
+            "title": "123213",
+            "source": "http://localhost:8000/",
+            "origin": "http://localhost:8000/posts/4f9bb155-74ed-416d-8098-83d126cd8fdb",
+            "description": "123213",
+            "content": "123213",
+            "category": "123213",
+            "author": {
+                "id": "7ac13bbe-80c4-4956-b1ab-fdc2f715cf82",
+                "displayName": "1",
+                "first_name": "Alice",
+                "last_name": "WU",
+                "email": "alice@Gmail.com",
+                "bio": "whxaxes",
+                "host": "http://localhost:8000/",
+                "github_username": "ulicenix"
+            },
+            "visibility": "PUBLIC",
+            "publish_time": "2016-11-04T06:21:24.386838Z",
+            "content_type": "text/markdown",
+            "comments": []
+        },
+        {
+            "id": "62f71360-9888-4dfa-851d-bb6386cdcaf5",
+            "title": "12323123213",
+            "source": "http://localhost:8000/",
+            "origin": "http://localhost:8000/posts/62f71360-9888-4dfa-851d-bb6386cdcaf5",
+            "description": "123213",
+            "content": "123213213",
+            "category": "123213",
+            "author": {
+                "id": "7ac13bbe-80c4-4956-b1ab-fdc2f715cf82",
+                "displayName": "1",
+                "first_name": "Alice",
+                "last_name": "WU",
+                "email": "alice@Gmail.com",
+                "bio": "whxaxes",
+                "host": "http://localhost:8000/",
+                "github_username": "ulicenix"
+            },
+            "visibility": "PUBLIC",
+            "publish_time": "2016-11-04T06:22:44.067883Z",
+            "content_type": "text/markdown",
+            "comments": []
+        }
+    ],
+    "next": "http://localhost:8000/posts/?page=2&size=3",
+    "query": "posts",
+    "size": 10,
+    "previous": null
 }
 ````
   </p>
@@ -144,33 +247,168 @@ More details, please refer [here](https://github.com/abramhindle/CMPUT404-projec
 
 ####DELETE posts/<postID>
 - delete specific post
+- **Basic Auth** is required
 
+<details>
+  <summary>Example Request for DELELTE /posts/<\postID\></summary>
+  <p>
+````
+DELETE /posts/f460d8c3-146b-4345-a445-feed98b0ac82/ HTTP/1.1
+Authorization: Basic MTp0ZXN0MTIz
+````
+  </p>
+</details>
 ----
 
 ####POST /posts/
 - send post data
+- **Basic Auth** is required in the header (￣(エ)￣)ゞ
+
+<details>
+  <summary>Example Request for POST /posts/</summary>
+  <p>
+````
+// HEADERS: 
+
+POST /posts/ HTTP/1.1
+
+Authorization: Basic MTp0ZXN0MTIz 
+
+{
+    "title": "Title",  // maxLength === 50
+    "source": "http://localhost:5000", // where your server is
+    "description": "brief description of post content", // maxLength === 50
+    "content": "content", // Required
+    "category": "BS"  // maxLength === 50, string, not a list
+    "visibility": "PUBLIC" // ["PUBLIC", "PRIVATE", "SERVERONLY", "FRIENDS", "FOAF"]
+    "content_type": "text/plain" // or "text/markdown"
+}
+````
+  </p>
+</details>
 
 ----
 
-####PUT /posts/
-- editing
+####PUT /posts/\<postID\>
+- updating a specific post
+- **Basic Auth** is required
 
+<details>
+  <summary>Example Request for POST /posts/</summary>
+  <p>
+````
+// HEADERS: 
+
+PUT /posts/6f6959ab-96dc-4c7d-8169-3ae6cc090513 HTTP/1.1
+
+Authorization: Basic MTp0ZXN0MTIz // 
+
+{
+    "title": "Title -- update",  // maxLength === 50
+    "source": "http://localhost:5000", // where your server is
+    "description": "brief description of post content", // maxLength === 50
+    "content": "content", // Required
+    "category": "BS"  // maxLength === 50, string, not a list
+    "visibility": "PUBLIC" // ["PUBLIC", "PRIVATE", "SERVERONLY", "FRIENDS", "FOAF"]
+    "content_type": "text/markdown" // or "text/plain"
+}
+````
+  </p>
+</details>
 ----
-
+# Author API
 
 ####POST /author/
 - create user
 
+<details>
+  <summary>Example Request</summary>
+  <p>
+````
+POST /author/ HTTP/1.1
+
+{
+  displayName: "Alice", //**required**
+  password: "test123" //**required**
+  first_name: "",
+  last_name: "",
+  email: "",
+  bio: "",
+  host: "http://localhost:8080" //**required**
+  github_username: "ulicenix"
+}
+````
+  </p>
+</details>
+
 ----
 
-####PUT /author/
-- edit details and stuff
+####PUT /author/<\authorID\>
+- edit author profile
 
+<details>
+  <summary>Example Request</summary>
+  <p>
+````
+PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
+
+{
+  displayName: "Alice", //**required**
+  password: "test123" //**required**
+  first_name: "",
+  last_name: "",
+  email: "",
+  bio: "Updated bio -- haha",
+  host: "http://localhost:8080" //**required**
+  github_username: "ulicenix"
+}
+````
+  </p>
+</details>
 ----
 
-####GET /author/posts?page=4&size=50
-- return posts for page 4 given size 50
+####GET /author/posts?page=1&size=2
+- return posts that are visible to the currently authenticated author on page 1 given size 2
 
+<details>
+  <summary>Example Request Header</summary>
+  <p>
+````
+PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
+
+{
+  displayName: "Alice", //**required**
+  password: "test123" //**required**
+  first_name: "",
+  last_name: "",
+  email: "",
+  bio: "Updated bio -- haha",
+  host: "http://localhost:8080" //**required**
+  github_username: "ulicenix"
+}
+````
+  </p>
+</details>
+
+<details>
+  <summary>Example Respons</summary>
+  <p>
+````
+PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
+
+{
+  displayName: "Alice", //**required**
+  password: "test123" //**required**
+  first_name: "",
+  last_name: "",
+  email: "",
+  bio: "Updated bio -- haha",
+  host: "http://localhost:8080" //**required**
+  github_username: "ulicenix"
+}
+````
+  </p>
+</details>
 ----
 
 ####GET /author/<authorID>
