@@ -498,9 +498,9 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 ----
 
 ####POST /friendrequest
-- send yourself and potential friend
-- return ok
-- see examples
+- Send out a friend request to another author
+- Reply to a friend request send from an author
+- Delete a friend
 
 <details>
   <summary>Example Request</summary>
@@ -558,7 +558,47 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 ----
 
 ####POST /login
-- send token stuff
+- Send authentication credentials and receive author
+
+<details>
+  <summary>Example Request</summary>
+  <p>
+````
+POST /login
+Authorization: Basic a3Q6a3Q=
+
+````
+  </p>
+</details>
+----
+
+<details>
+  <summary>Example Response</summary>
+  <p>
+````
+{  
+   "author":{  
+      "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf",
+      "displayName":"kt",
+      "first_name":"",
+      "last_name":"",
+      "email":"",
+      "bio":null,
+      "host":"http://127.0.0.1:8000/",
+      "github_username":null,
+      "friends":[  
+      ],
+      "request_sent":[ 
+      ],
+      "request_received":[  
+      ]
+   }
+}
+
+````
+  </p>
+</details>
+----
 
 
 
