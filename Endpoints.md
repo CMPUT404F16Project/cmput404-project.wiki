@@ -293,7 +293,7 @@ Authorization: Basic MTp0ZXN0MTIz
 - **Basic Auth** is required
 
 <details>
-  <summary>Example Request for POST /posts/</summary>
+  <summary>Example Request for POST /posts/\<postID\></summary>
   <p>
 ```json
 // HEADERS: 
@@ -314,6 +314,8 @@ Authorization: Basic MTp0ZXN0MTIz //
 ```json
   </p>
 </details>
+
+
 ----
 # Author API
 
@@ -342,7 +344,7 @@ POST /author/ HTTP/1.1
 
 ----
 
-####PUT /author/<\authorID\>
+####PUT /author/\<authorID\>
 - edit author profile
 
 <details>
@@ -368,23 +370,15 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 
 ####GET /author/posts?page=1&size=2
 - return posts that are visible to the currently authenticated author on page 1 given size 2
+- **Basic Auth** is required
 
 <details>
   <summary>Example Request Header</summary>
   <p>
 ```json
-PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
+GET /author/posts/?page=1&size=2 HTTP/1.1
+Authorization: Basic MTp0ZXN0MTIz
 
-{
-  displayName: "Alice", //**required**
-  password: "test123" //**required**
-  first_name: "",
-  last_name: "",
-  email: "",
-  bio: "Updated bio -- haha",
-  host: "http://localhost:8080" //**required**
-  github_username: "ulicenix"
-}
 ```
   </p>
 </details>
