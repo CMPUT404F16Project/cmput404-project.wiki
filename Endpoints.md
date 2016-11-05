@@ -449,8 +449,9 @@ Authorization: Basic MTp0ZXN0MTIz
 
 ####GET /author/<authorID>
 - returns a specific author's profile
+
 <details>
-  <summary> Example response </summary>
+  <summary>Example response</summary>
   <p>
 ```html
 GET /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
@@ -511,17 +512,19 @@ GET /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 </details>
 
 ----
+
+# Friends API
 ####GET /friends/\<AuthorID\>
 - return friends for specific author
 
 <details>
-  <summary>Example Response</summary>
+  <summary>Example Request</summary>
   <p>
 ```html
 GET /friends/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 ```
   </p>
-<details>
+</details>
 
 <details>
   <summary>Example Response</summary>
@@ -612,49 +615,49 @@ GET http://service/friends/<authorid1>/<authorid2>
   <summary>Example Request</summary>
   <p>
 ```json
-- send friend request
+- send a friend request
 {  
    "query":"friendrequest",
    "author":{  
-      "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf",
+      "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf", #the friend request sender
       "displayName":"kt",
       "host":"http://127.0.0.1:8000/"
    },
    "friend":{  
-      "id":"725abd17-150c-4496-8d64-98b6c5ebb9f8",
+      "id":"725abd17-150c-4496-8d64-98b6c5ebb9f8", #the friend request receiver
       "displayName":"test",
       "host":"https://api-bloggyblog404.herokuapp.com/admin/web_api/author/add/"
    }
 }
 
-- receive friend request
+- declinet/accept a friend request
 {  
    "query":"friendresponse",
    "author":{  
-      "id":"92bf6602-aa10-4707-91fd-d181c3c4dad5",
+      "id":"92bf6602-aa10-4707-91fd-d181c3c4dad5", #the friend request sender
       "displayName":"aliceonheroku",
       "host":"https://api-bloggyblog404.herokuapp.com/"
    },
    "friend":{  
-      "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf",
+      "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf", #the friend request receiver
       "displayName":"kt",
       "host":"http://127.0.0.1:8000/"
    },
-   "accepted":"true"
+   "accepted":"true" // false -- decline
 }
 
 - unfriend
 {  
    "query":"unfriend",
    "author":{  
-      "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf",
+      "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf", #the friend request sender
       "displayName":"kt",
       "host":"http://127.0.0.1:8000/"
    },
    "friend":{  
       "id":"92bf6602-aa10-4707-91fd-d181c3c4dad5",
       "displayName":"aliceonheroku",
-      "host":"https://api-bloggyblog404.herokuapp.com/"
+      "host":"https://api-bloggyblog404.herokuapp.com/" #the friend request receiver
    }
 }     
 ```
@@ -663,6 +666,7 @@ GET http://service/friends/<authorid1>/<authorid2>
 
 ----
 
+# Authorization API
 ####POST /login
 - Send authentication credentials and receive author
 
