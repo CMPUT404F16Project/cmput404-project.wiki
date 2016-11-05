@@ -311,7 +311,7 @@ Authorization: Basic MTp0ZXN0MTIz //
     "visibility": "PUBLIC" // ["PUBLIC", "PRIVATE", "SERVERONLY", "FRIENDS", "FOAF"]
     "content_type": "text/markdown" // or "text/plain"
 }
-```json
+```
   </p>
 </details>
 
@@ -449,23 +449,91 @@ Authorization: Basic MTp0ZXN0MTIz
 
 ####GET /author/<authorID>
 - returns a specific author's profile
+<details>
+  <summary> Example response </summary>
+  <p>
+```html
+GET /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
+```
+  </p>
+</details>
+
+<details>
+  <summary> Example response </summary>
+  <p>
+```json
+{
+    "id": "7ac13bbe-80c4-4956-b1ab-fdc2f715cf82",
+    "displayName": "1",
+    "first_name": "Alice",
+    "last_name": "WU",
+    "email": "alice@Gmail.com",
+    "bio": "whxaxes",
+    "host": "http://localhost:8000/",
+    "github_username": "heykevin",
+    "friends": [
+        {
+            "id": "300a0429-eaf3-42eb-b209-670dd55bf4e7",
+            "displayName": "4",
+            "first_name": "",
+            "last_name": "",
+            "email": "",
+            "bio": "null",
+            "host": "http://localhost:8000/",
+            "github_username": "ulicenix"
+        },
+        {
+            "id": "5793fa50-c09f-460a-957b-745831c5560f",
+            "displayName": "2",
+            "first_name": "2",
+            "last_name": "",
+            "email": "",
+            "bio": "heykevin bio.",
+            "host": "http://127.0.0.1:8000/",
+            "github_username": "heykevin"
+        },
+        {
+            "id": "c7f98bb7-bd11-4859-863b-e86c7490bd13",
+            "displayName": "alicewu",
+            "first_name": "",
+            "last_name": "",
+            "email": "",
+            "bio": "life is strange",
+            "host": "http://127.0.0.1:8000/",
+            "github_username": "ulicenix"
+        }
+    ],
+    "request_sent": [],
+    "request_received": []
+}
+```
+  </p>
+</details>
 
 ----
-
 ####GET /friends/\<AuthorID\>
 - return friends for specific author
 
 <details>
   <summary>Example Response</summary>
   <p>
+```html
+GET /friends/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
+```
+  </p>
+<details>
+
+<details>
+  <summary>Example Response</summary>
+  <p>
 ```json
 {
-	"query":"friends",
-	# Array of Author UUIDs
-	"authors":[
-		"de305d54-75b4-431b-adb2-eb6b9e546013",
-		"ae345d54-75b4-431b-adb2-fb6b9e547891"
-	]
+    "authors": [
+        "300a0429-eaf3-42eb-b209-670dd55bf4e7",
+        "5793fa50-c09f-460a-957b-745831c5560f",
+        "c7f98bb7-bd11-4859-863b-e86c7490bd13"
+    ],
+    "query": "friends"
 }
 ```
   </p>
@@ -477,13 +545,15 @@ Authorization: Basic MTp0ZXN0MTIz
 - return true if both authors are friends
 
 <details>
-  <summary>Example Response</summary>
+  <summary>Example Request and Response</summary>
   <p>
+```html
+GET http://service/friends/<authorid1>/<authorid2>
+ where authorid1 = de305d54-75b4-431b-adb2-eb6b9e546013
+ where authorid2 = ae345d54-75b4-431b-adb2-fb6b9e547891
+```
 ```json
 # Ask if 2 authors are friends
-# GET http://service/friends/<authorid1>/<authorid2>
-# where authorid1 = de305d54-75b4-431b-adb2-eb6b9e546013
-# where authorid2 = ae345d54-75b4-431b-adb2-fb6b9e547891
 # responds with:
 {
     "query": "friends",
