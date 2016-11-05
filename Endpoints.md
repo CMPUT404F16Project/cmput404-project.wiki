@@ -244,7 +244,7 @@ Authorization: Basic MTp0ZXN0MTIz
 
 ----
 
-####DELETE posts/<postID>
+####DELETE /posts/<postID>
 - delete specific post
 - **Basic Auth** is required
 
@@ -393,17 +393,60 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
   <summary>Example Response</summary>
   <p>
 ```json
-PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
-
 {
-  displayName: "Alice", //**required**
-  password: "test123" //**required**
-  first_name: "",
-  last_name: "",
-  email: "",
-  bio: "Updated bio -- haha",
-  host: "http://localhost:8080" //**required**
-  github_username: "ulicenix"
+    "count": 37,
+    "posts": [
+        {
+            "id": "a4d287fd-568f-40a1-97b3-abf243bee044",
+            "title": "Edited by me and private t ome (markdown)",
+            "source": "http://localhost:8000/",
+            "origin": "http://localhost:8000/posts/a4d287fd-568f-40a1-97b3-abf243bee044",
+            "description": "new",
+            "content": "nothing new to me, is markdown now",
+            "category": "nothing",
+            "author": {
+                "id": "7ac13bbe-80c4-4956-b1ab-fdc2f715cf82",
+                "displayName": "1",
+                "first_name": "Alice",
+                "last_name": "WU",
+                "email": "alice@Gmail.com",
+                "bio": "whxaxes",
+                "host": "http://localhost:8000/",
+                "github_username": "heykevin"
+            },
+            "visibility": "PRIVATE",
+            "publish_time": "2016-11-04T15:41:16.971392Z",
+            "content_type": "text/plain",
+            "comments": []
+        },
+        {
+            "id": "13ee5777-87a0-484b-8d7c-6dbaf9f9f027",
+            "title": "Markdown Again",
+            "source": "http://localhost:8000/",
+            "origin": "http://localhost:8000/posts/13ee5777-87a0-484b-8d7c-6dbaf9f9f027",
+            "description": "Nothing",
+            "content": "Welcome to the cmput404-project wiki!\r\n\r\n//TODO: Table of content\r\n\r\n## Database Design\r\n\r\n## Storyboard\r\n\r\n###Homepage - sign in/up\r\n![Homepage - sign in/up](https://s18.postimg.org/w97zoyytl/IMG_9375.jpg)\r\n\r\n###Profile - edit profile\r\n![](https://s18.postimg.org/gnvq24t6x/IMG_9390.jpg)\r\n\r\n###Post - make/edit a post\r\n![](https://s18.postimg.org/4aivv83ih/IMG_9391.jpg)\r\n\r\n###Post - delete a post\r\n![](https://s18.postimg.org/aphwrwa89/IMG_9395.jpg)\r\n\r\n###Post - add an image to a post\r\n![](https://s18.postimg.org/ni60rtlu1/IMG_9400.jpg)\r\n## API Documentation",
+            "category": "Test",
+            "author": {
+                "id": "7ac13bbe-80c4-4956-b1ab-fdc2f715cf82",
+                "displayName": "1",
+                "first_name": "Alice",
+                "last_name": "WU",
+                "email": "alice@Gmail.com",
+                "bio": "whxaxes",
+                "host": "http://localhost:8000/",
+                "github_username": "heykevin"
+            },
+            "visibility": "FRIENDS",
+            "publish_time": "2016-11-04T07:32:01.882090Z",
+            "content_type": "text/plain",
+            "comments": []
+        }
+    ],
+    "next": "http://localhost:8000/author/posts/?page=2&size=2",
+    "query": "posts",
+    "size": 10,
+    "previous": null
 }
 ```
   </p>
@@ -411,7 +454,7 @@ PUT /author/7ac13bbe-80c4-4956-b1ab-fdc2f715cf82/ HTTP/1.1
 ----
 
 ####GET /author/<authorID>
-- returns specific author profile
+- returns a specific author's profile
 
 ----
 
