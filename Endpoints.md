@@ -651,34 +651,33 @@ GET http://service/friends/<authorid1>/<authorid2>
    }
 }
 
-- declinet/accept a friend request
+- accept a friend request is just send a friend request with author and friend reversed.
 {  
-   "query":"friendresponse",
-   "author":{  
-      "id":"92bf6602-aa10-4707-91fd-d181c3c4dad5", #the friend request sender
-      "displayName":"aliceonheroku",
-      "host":"https://api-bloggyblog404.herokuapp.com/"
+   "query":"friendrequest",
+   "author":{
+      "id":"725abd17-150c-4496-8d64-98b6c5ebb9f8", #the friend request receiver
+      "displayName":"test",
+      "host":"https://api-bloggyblog404.herokuapp.com/admin/web_api/author/add/"
    },
    "friend":{  
-      "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf", #the friend request receiver
+      "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf", #the friend request sender
       "displayName":"kt",
       "host":"http://127.0.0.1:8000/"
-   },
-   "accepted":"true" // false -- decline
+   }
 }
 
 - unfriend
 {  
    "query":"unfriend",
    "author":{  
-      "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf", #the friend request sender
+      "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf", #the unfriend request sender
       "displayName":"kt",
       "host":"http://127.0.0.1:8000/"
    },
    "friend":{  
       "id":"92bf6602-aa10-4707-91fd-d181c3c4dad5",
       "displayName":"aliceonheroku",
-      "host":"https://api-bloggyblog404.herokuapp.com/" #the friend request receiver
+      "host":"https://api-bloggyblog404.herokuapp.com/" #the unfriend request receiver
    }
 }     
 ```
