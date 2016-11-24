@@ -629,7 +629,7 @@ GET http://service/friends/<authorid1>/<authorid2>
 
 ####POST /friendrequest
 - Send out a friend request to another author
-- Reply to a friend request send from an author
+- Accept to a friend request send from an author
 - Delete a friend
 
 <details>
