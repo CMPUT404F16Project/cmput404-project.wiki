@@ -1,4 +1,4 @@
-## Completed User Stories
+### Completed User Stories
 ----------------------
 1. As an author I want to make posts.
 2. As an author, posts I create can link to images.
