@@ -32,7 +32,6 @@
   <p>
 ```json
 {
-{
     "count": 6,
     "posts": [
         {
