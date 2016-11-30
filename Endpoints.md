@@ -19,6 +19,9 @@
   - POST /friendrequest
 - **[Authorization API](#authorization-api)**
   - POST /login
+- **[Comments API](#comments-api)
+ - GET /posts/postID/comments
+ - POST /posts/postID/comments
 
 # Posts API
 ####GET /posts/
@@ -757,7 +760,7 @@ Authorization: Basic a3Q6a3Q=
 
 # Comments API
 
-####GET /post/<postID>/comments
+####GET /post/postID/comments
 - Send authentication credentials and receive comment
 
 <details>
@@ -874,7 +877,7 @@ Authorization: Basic a3Q6a3Q=
 ----
 
 
-####POST /post/<postID>/comments
+####POST /post/postID/comments
 - Send authentication credentials and receive comment
 
 <details>
