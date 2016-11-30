@@ -43,7 +43,7 @@
 ### Demo Script
 ---------------
 0. Introduce our team. 
-    * Josh, Philip, Xuping, Kevin, and Alice
+    * Philip, Xuping, Kevin, and Alice
 1. First show our official demo video, which showcases most of the UI features, such as 
     * sign up
     * make posts with images hosted on our server in markdown/simple text
