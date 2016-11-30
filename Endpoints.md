@@ -327,29 +327,32 @@
   <p>
 ```json
 {
+    "count": 1,
     "posts": {
-        "id": "4f9bb155-74ed-416d-8098-83d126cd8fdb",
-        "title": "123213",
-        "source": "http://localhost:8000/",
-        "origin": "http://localhost:8000/posts/4f9bb155-74ed-416d-8098-83d126cd8fdb",
-        "description": "123213",
-        "content": "123213",
-        "category": "123213",
+        "id": "bc98fa37-0c56-413f-9451-8ce35c8b1b34",
+        "title": "asdfsadf",
+        "source": "http://192.168.33.10:8000/posts/",
+        "origin": "http://192.168.33.10:8000/posts/bc98fa37-0c56-413f-9451-8ce35c8b1b34",
+        "description": "asdfasdf",
+        "content": "asdfasdf",
+        "category": "asdfsadf",
         "author": {
-            "id": "7ac13bbe-80c4-4956-b1ab-fdc2f715cf82",
-            "displayName": "1",
-            "first_name": "Alice",
-            "last_name": "WU",
-            "email": "alice@Gmail.com",
-            "bio": "whxaxes",
-            "host": "http://localhost:8000/",
-            "github_username": "ulicenix"
+            "id": "312cb428-1589-4068-9aeb-a5561731afa1",
+            "displayName": "kt",
+            "first_name": "",
+            "last_name": "",
+            "email": "",
+            "bio": "asdfsadf",
+            "host": "http://127.0.0.1:8000",
+            "github": "",
+            "url": "http://127.0.0.1:8000"
         },
         "visibility": "PUBLIC",
-        "publish_time": "2016-11-04T06:21:24.386838Z",
-        "content_type": "text/markdown",
+        "published": "2016-11-30T06:48:24.259877Z",
+        "contentType": "text/plain",
         "comments": []
-    }
+    },
+    "size": 10
 }
 ```
   </p>
