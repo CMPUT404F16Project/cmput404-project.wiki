@@ -163,7 +163,7 @@
 ----
 
 ####GET /posts/\<postID\>/comments?page=4&size=40
-- return comments of specific post (**sorry, but comments are not supported by v1**)
+- return comments of specific post 
 - supports paging and size
 - **Basic Auth** is required 
 
