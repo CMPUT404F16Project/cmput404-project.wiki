@@ -51,11 +51,14 @@
     * view github activity
     * edit/delete current author's own posts
     * un-befriend and befriend with local and remote authors
+    * [![IMAGE ALT TEXT](https://i.vimeocdn.com/video/605168042_260x146.jpg)](https://vimeo.com/193474454)(1:51)
 
-[![IMAGE ALT TEXT](https://i.vimeocdn.com/video/605168042_260x146.jpg)](https://vimeo.com/193474454)
-(1:51)
-
-2. Because we've made sure that visibility 
+2. Address Milestone 1 Feedback:
+    * Because our interpretation of FOAF was pretty literal, showing only FOAF posts to friends of a friend. Now we've improved FOAF to include friends of a friend and friends.
+    * [![IMG](https://i.vimeocdn.com/video/605407579_260x146.jpg)](https://vimeo.com/193652762)
 
 3. Admin demo: 
-[![IMAGE TEXT STUFF](https://i.vimeocdn.com/video/605396166_260x146.jpg)](https://vimeo.com/193643907)
+    * [![IMAGE TEXT STUFF](https://i.vimeocdn.com/video/605396166_260x146.jpg)](https://vimeo.com/193643907)
+
+4. Remote Interactions Demo:
+    * [![IMAGE TEXT](https://i.vimeocdn.com/video/605405887_260x146.jpg)](https://vimeo.com/193651424)
