@@ -602,10 +602,12 @@ GET http://service/friends/<authorid1>/<authorid2>
   <p>
 ```json
 {
-    "authors": [
-        "92bf6602-aa10-4707-91fd-d181c3c4dad5"
-    ],
-    "query": "friends"
+	"query":"friends",
+	"author":"db34ca31-8f4d-48d7-a769-62550dc74ae2",
+	"authors": [
+	    "de305d54-75b4-431b-adb2-eb6b9e546013",
+	    "ae345d54-75b4-431b-adb2-fb6b9e547891"
+  	]
 }
 ```
   </p>
@@ -613,14 +615,11 @@ GET http://service/friends/<authorid1>/<authorid2>
   <p>
 ```json
 {
-	"query":"friends",
- 	"author":"9de17f29c12e8f97bcbbd34cc908f1baba40658e",
- 	# Array of Author UUIDs who are friends
-	"authors": [
-	    "de305d54-75b4-431b-adb2-eb6b9e546013",
-		"ae345d54-75b4-431b-adb2-fb6b9e547891",
-		"..."
-  	]
+  "query": "friends",
+  "author": "db34ca31-8f4d-48d7-a769-62550dc74ae2",
+  "authors": [
+     "ae345d54-75b4-431b-adb2-fb6b9e547891"
+  ]
 }
 ```
   </p>
