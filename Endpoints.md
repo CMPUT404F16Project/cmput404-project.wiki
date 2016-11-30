@@ -860,50 +860,21 @@ GET http://service/friends/<authorid1>/<authorid2>
   <summary>Example Request</summary>
   <p>
 ```json
-- send a friend request
 {  
    "query":"friendrequest",
    "author":{  
-      "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf", #the friend request sender
-      "displayName":"kt",
-      "host":"http://127.0.0.1:8000/"
+      "id":"72b8331e-9d0b-4cda-be73-6f393ac4ebea",
+      "displayName":"alice",
+      "host":"http://api-bloggyblog404.herokuapp.com/",
+      "url":"http://api-bloggyblog404.herokuapp.com/author/72b8331e-9d0b-4cda-be73-6f393ac4ebea/"
    },
    "friend":{  
-      "id":"725abd17-150c-4496-8d64-98b6c5ebb9f8", #the friend request receiver
-      "displayName":"test",
-      "host":"https://api-bloggyblog404.herokuapp.com/admin/web_api/author/add/"
+      "id":"39634426-aaec-45a3-a4a0-8bac996f6f5c",
+      "displayName":"alphabet",
+      "host":"http://api-bloggyblog404.herokuapp.com/",
+      "url":"http://api-bloggyblog404.herokuapp.com/author/72b8331e-9d0b-4cda-be73-6f393ac4ebea/"
    }
 }
-
-- accept a friend request is just send a friend request with author and friend reversed.
-{  
-   "query":"friendrequest",
-   "author":{
-      "id":"725abd17-150c-4496-8d64-98b6c5ebb9f8", #the friend request receiver
-      "displayName":"test",
-      "host":"https://api-bloggyblog404.herokuapp.com/admin/web_api/author/add/"
-   },
-   "friend":{  
-      "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf", #the friend request sender
-      "displayName":"kt",
-      "host":"http://127.0.0.1:8000/"
-   }
-}
-
-- unfriend
-{  
-   "query":"unfriend",
-   "author":{  
-      "id":"80104571-72b5-49d2-a6c1-fa02e28e91cf", #the unfriend request sender
-      "displayName":"kt",
-      "host":"http://127.0.0.1:8000/"
-   },
-   "friend":{  
-      "id":"92bf6602-aa10-4707-91fd-d181c3c4dad5",
-      "displayName":"aliceonheroku",
-      "host":"https://api-bloggyblog404.herokuapp.com/" #the unfriend request receiver
-   }
-}     
 ```
   </p>
 </details>
