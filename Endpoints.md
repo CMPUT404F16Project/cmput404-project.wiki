@@ -19,7 +19,7 @@
   - POST /friendrequest
 - **[Authorization API](#authorization-api)**
   - POST /login
-- **[Comments API](#comments-api)
+- **[Comments API](#comments-api)**
  - GET /posts/postID/comments
  - POST /posts/postID/comments
 
