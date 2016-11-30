@@ -3,7 +3,7 @@
   - GET /posts/
   - GET /posts/<postID>
   - GET /posts/\<postID\>/comments?page=4&size=40
-  - POST /posts/\<postID\>/comments/
+  - POST /posts/\<postID\>/comments/ **(NEW)**
   - DELETE /posts/
   - POST /posts/
   - PUT /posts/<postID>
