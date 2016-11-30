@@ -11,11 +11,11 @@
   - POST /author/
   - PUT /author/<authorID>
   - GET /author/posts?page=1&size=2
-  - GET /author/)
+  - GET /author/
 - **[Friends API](#friends-api)**
-  - GET /friends/<AuthorID>
-  - GET /friends/<authorid1>/<authorid2>
-  - POST /friends/<AuthorID>
+  - GET /friends/\<AuthorID\>
+  - GET /friends/\<authorid1\>/\<authorid2\>
+  - POST /friends/\<AuthorID\>
   - POST /friendrequest
 - **[Authorization API](#authorization-api)**
   - POST /login
