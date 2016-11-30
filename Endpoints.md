@@ -2,7 +2,8 @@
 - **[Posts API](#posts-api)**
   - GET /posts/
   - GET /posts/<postID>
-  - GET /posts/<postID>/comments?page=4&size=40
+  - GET /posts/\<postID\>/comments?page=4&size=40
+  - POST /posts/\<postID\>/comments/
   - DELETE /posts/
   - POST /posts/
   - PUT /posts/<postID>
@@ -263,6 +264,31 @@ Authorization: Basic MTp0ZXN0MTIz
   </p>
 </details>
 
+----
+####POST /posts/\<postID\>/comments/
+- Post comments of a specific post
+- **Basic Auth** is required 
+
+<details>
+  <summary>Example Request</summary>
+  <p>
+```json
+{
+    query: "addComment",
+    comment: {
+        author: {
+            id: "i34w-eqwe-213d-erwer",
+            displayName: "Don Joe",
+            host: "http://noneofyourbeeswax.heroku.com/api/"
+        },
+        comment: "Boom! Phrasing!",
+        contentType: "text/markdown"
+    }    
+}
+
+```
+  </p>
+ </details>
 ----
 
 ####DELETE /posts/<postID>
