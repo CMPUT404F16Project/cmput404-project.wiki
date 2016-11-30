@@ -58,7 +58,12 @@
     * [![IMG](https://i.vimeocdn.com/video/605407579_260x146.jpg)](https://vimeo.com/193652762)
 
 3. Admin demo: 
+    * Users administration
+    * Nodes administration
     * [![IMAGE TEXT STUFF](https://i.vimeocdn.com/video/605396166_260x146.jpg)](https://vimeo.com/193643907)
 
 4. Remote Interactions Demo:
+    * Befriend remote authors
+    * Un-befriend remote authors
+    * View posts from remote authors
     * [![IMAGE TEXT](https://i.vimeocdn.com/video/605405887_260x146.jpg)](https://vimeo.com/193651424)
