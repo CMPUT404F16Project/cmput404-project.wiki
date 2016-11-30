@@ -32,93 +32,286 @@
   <p>
 ```json
 {
-	"query": "posts",
-	# GET to http://service/posts
-	# number of posts
-	"count": 1023,
-	# Page size
-	"size": 50,
-	# Do not return next if last page
-	"next": "http://service/author/posts?page=5",
-	# Do not return previous if page is 0.
-	"previous": "http://service/author/posts?page=3",
-	# should be sorted newest(first) to oldest(last) 
-	"posts":[
-		{
-			# title of a post
-			"title":"A post title about a post about web dev",
-			# where did you get this post from?
-			"source":"http://lastplaceigotthisfrom.com/post/yyyyy",
-			# where is it actually from
-			"origin":"http://whereitcamefrom.com/post/zzzzz",
-			# a brief description of the post
-			"description":"This post discusses stuff -- brief",
-			# The content type of the post
-			# assume either
-			# text/x-markdown
-			# text/plain
-			# for HTML you will want to strip tags before displaying
-			"contentType":"text/plain",
-			"content":"Þā wæs on burgum Bēowulf Scyldinga, lēof lēod-cyning, longe þrāge folcum gefrǣge (fæder ellor hwearf, aldor of earde), oð þæt him eft onwōc hēah Healfdene; hēold þenden lifde, gamol and gūð-rēow, glæde Scyldingas. Þǣm fēower bearn forð-gerīmed in worold wōcun, weoroda rǣswan, Heorogār and Hrōðgār and Hālga til; hȳrde ic, þat Elan cwēn Ongenþēowes wæs Heaðoscilfinges heals-gebedde. Þā wæs Hrōðgāre here-spēd gyfen, wīges weorð-mynd, þæt him his wine-māgas georne hȳrdon, oð þæt sēo geogoð gewēox, mago-driht micel. Him on mōd bearn, þæt heal-reced hātan wolde, medo-ærn micel men gewyrcean, þone yldo bearn ǣfre gefrūnon, and þǣr on innan eall gedǣlan geongum and ealdum, swylc him god sealde, būton folc-scare and feorum gumena. Þā ic wīde gefrægn weorc gebannan manigre mǣgðe geond þisne middan-geard, folc-stede frætwan. Him on fyrste gelomp ǣdre mid yldum, þæt hit wearð eal gearo, heal-ærna mǣst; scōp him Heort naman, sē þe his wordes geweald wīde hæfde. Hē bēot ne ālēh, bēagas dǣlde, sinc æt symle. Sele hlīfade hēah and horn-gēap: heaðo-wylma bād, lāðan līges; ne wæs hit lenge þā gēn þæt se ecg-hete āðum-swerian 85 æfter wæl-nīðe wæcnan scolde. Þā se ellen-gǣst earfoðlīce þrāge geþolode, sē þe in þȳstrum bād, þæt hē dōgora gehwām drēam gehȳrde hlūdne in healle; þǣr wæs hearpan swēg, swutol sang scopes. Sægde sē þe cūðe frum-sceaft fīra feorran reccan",
-			# the author has an ID where by authors can be disambiguated 
-			"author":{
-				# ID of the Author (UUID) http://en.wikipedia.org/wiki/Universally_unique_identifier
-				"id":"de305d54-75b4-431b-adb2-eb6b9e546013",
-				# the home host of the author
-				"host":"http://127.0.0.1:5454/",
-				# the display name of the author
-				"displayName":"Lara Croft",
-				# url to the authors information
-				"url":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
-				# HATEOS url for Github API
-				"github": "http://github.com/laracroft"
-			},
-			# categories this post fits into (a list of strings
-			"categories":["web","tutorial"],
-			# comments about the post
-			# return a maximum number of comments
-			# total number of comments for this post
-			"count": 1023,
-			# page size
-			"size": 50,
-			# the first page of comments
-			"next": "http://service/posts/{post_id}/comments",
-			# You should return ~ 5 comments per post.
-			# should be sorted newest(first) to oldest(last) 
-			"comments":[
-				{
-					"author":{
-					    # ID of the Author (UUID)
-						"id":"de305d54-75b4-431b-adb2-eb6b9e546013",
-						"host":"http://127.0.0.1:5454/",
-						"displayName":"Greg Johnson",
-						# url to the authors information
-						"url":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
-						# HATEOS url for Github API
-						"github": "http://github.com/gjohnson"
-					},
-					"comment":"Sick Olde English",
-					"contentType":"text/x-markdown",
-					# ISO 8601 TIMESTAMP
-					"published":"2015-03-09T13:07:04+00:00",
-					# ID of the Comment (UUID)
-					"id":"de305d54-75b4-431b-adb2-eb6b9e546013"
-				}
-			]
-			# ISO 8601 TIMESTAMP
-			"published":"2015-03-09T13:07:04+00:00",
-			# ID of the Post (UUID)
-			"id":"de305d54-75b4-431b-adb2-eb6b9e546013",
-			# visibility ["PUBLIC","FOAF","FRIENDS","PRIVATE","SERVERONLY"]
-			"visibility":"PUBLIC"
-			# for visibility PUBLIC means it is open to the wild web
-			# FOAF means it is only visible to Friends of A Friend
-			# If any of my friends are your friends I can see the post
-			# FRIENDS means if we're direct friends I can see the post
-			# PRIVATE means only you can see the post
-			# SERVERONLY means only those on your server (your home server) can see the post                                              
-		}
-	]
+{
+    "count": 6,
+    "posts": [
+        {
+            "id": "73f9845b-e70d-46c9-9f31-1d41b2f4bdd7",
+            "title": "sadfsafd",
+            "source": "http://192.168.33.10:8000/posts/?size=12",
+            "origin": "http://192.168.33.10:8000/posts/73f9845b-e70d-46c9-9f31-1d41b2f4bdd7",
+            "description": "asdfsdfsadf",
+            "content": "w3er234",
+            "category": "gbfd",
+            "author": {
+                "id": "312cb428-1589-4068-9aeb-a5561731afa1",
+                "displayName": "kt",
+                "first_name": "",
+                "last_name": "",
+                "email": "",
+                "bio": "asdfsadf",
+                "host": "http://127.0.0.1:8000",
+                "github": "",
+                "url": "http://127.0.0.1:8000"
+            },
+            "visibility": "PUBLIC",
+            "published": "2016-11-27T20:18:49.100022Z",
+            "contentType": "text/plain",
+            "comments": [
+                {
+                    "id": "e08def1a-35e3-443f-acd5-40451774bacd",
+                    "guid": "e08def1a-35e3-443f-acd5-40451774bacd",
+                    "comment": "lfskjfaslkdjflsakdjflsakdfjlaskdfj",
+                    "author": {
+                        "id": "db34ca31-8f4d-48d7-a769-62550dc74ae2",
+                        "displayName": "admin",
+                        "first_name": "",
+                        "last_name": "",
+                        "email": "",
+                        "bio": "fsdsadfsfd",
+                        "host": "http://127.0.0.1:8000",
+                        "github": "",
+                        "url": "http://127.0.0.1:8000"
+                    },
+                    "pubDate": "2016-11-28T21:15:33.274074Z",
+                    "published": "2016-11-28T21:15:33.274074Z",
+                    "post": "73f9845b-e70d-46c9-9f31-1d41b2f4bdd7",
+                    "contentType": "text/markdown",
+                    "foreign_post": null
+                },
+                {
+                    "id": "0632720f-584d-46d9-b67d-7723a60b57e0",
+                    "guid": "0632720f-584d-46d9-b67d-7723a60b57e0",
+                    "comment": "lfskjfaslkdjflsakdjflsakdfjlaskdfj",
+                    "author": {
+                        "id": "db34ca31-8f4d-48d7-a769-62550dc74ae2",
+                        "displayName": "admin",
+                        "first_name": "",
+                        "last_name": "",
+                        "email": "",
+                        "bio": "fsdsadfsfd",
+                        "host": "http://127.0.0.1:8000",
+                        "github": "",
+                        "url": "http://127.0.0.1:8000"
+                    },
+                    "pubDate": "2016-11-28T21:17:54.175342Z",
+                    "published": "2016-11-28T21:17:54.175342Z",
+                    "post": "73f9845b-e70d-46c9-9f31-1d41b2f4bdd7",
+                    "contentType": "text/markdown",
+                    "foreign_post": null
+                },
+                {
+                    "id": "a8ef90e2-6b23-4222-a610-59e7afeb1de8",
+                    "guid": "a8ef90e2-6b23-4222-a610-59e7afeb1de8",
+                    "comment": "lfskjfaslkdjflsakdjflsakdfjlaskdfj",
+                    "author": {
+                        "id": "db34ca31-8f4d-48d7-a769-62550dc74ae2",
+                        "displayName": "admin",
+                        "first_name": "",
+                        "last_name": "",
+                        "email": "",
+                        "bio": "fsdsadfsfd",
+                        "host": "http://127.0.0.1:8000",
+                        "github": "",
+                        "url": "http://127.0.0.1:8000"
+                    },
+                    "pubDate": "2016-11-28T21:21:33.071726Z",
+                    "published": "2016-11-28T21:21:33.071726Z",
+                    "post": "73f9845b-e70d-46c9-9f31-1d41b2f4bdd7",
+                    "contentType": "text/markdown",
+                    "foreign_post": null
+                },
+                {
+                    "id": "edca18fa-0212-4021-b166-8e7a68020f1a",
+                    "guid": "edca18fa-0212-4021-b166-8e7a68020f1a",
+                    "comment": "lfskjfaslkdjflsakdjflsakdfjlaskdfj",
+                    "author": {
+                        "id": "db34ca31-8f4d-48d7-a769-62550dc74ae2",
+                        "displayName": "admin",
+                        "first_name": "",
+                        "last_name": "",
+                        "email": "",
+                        "bio": "fsdsadfsfd",
+                        "host": "http://127.0.0.1:8000",
+                        "github": "",
+                        "url": "http://127.0.0.1:8000"
+                    },
+                    "pubDate": "2016-11-28T21:22:20.484595Z",
+                    "published": "2016-11-28T21:22:20.484595Z",
+                    "post": "73f9845b-e70d-46c9-9f31-1d41b2f4bdd7",
+                    "contentType": "text/markdown",
+                    "foreign_post": null
+                },
+                {
+                    "id": "954d81c6-da43-4f0a-95ef-c9079f04b704",
+                    "guid": "954d81c6-da43-4f0a-95ef-c9079f04b704",
+                    "comment": "new post with new shit",
+                    "author": {
+                        "id": "db34ca31-8f4d-48d7-a769-62550dc74ae2",
+                        "displayName": "admin",
+                        "first_name": "",
+                        "last_name": "",
+                        "email": "",
+                        "bio": "fsdsadfsfd",
+                        "host": "http://127.0.0.1:8000",
+                        "github": "",
+                        "url": "http://127.0.0.1:8000"
+                    },
+                    "pubDate": "2016-11-29T09:25:14.767498Z",
+                    "published": "2016-11-29T09:25:14.767498Z",
+                    "post": "73f9845b-e70d-46c9-9f31-1d41b2f4bdd7",
+                    "contentType": "text/markdown",
+                    "foreign_post": null
+                }
+            ]
+        },
+        {
+            "id": "c064f1a1-e7d7-4c5c-9f95-a56c62096f01",
+            "title": "sadfsafd",
+            "source": "http://192.168.33.10:8000/posts/?size=12",
+            "origin": "http://192.168.33.10:8000/posts/c064f1a1-e7d7-4c5c-9f95-a56c62096f01",
+            "description": "asdfsdfsadf",
+            "content": "w3er234",
+            "category": "gbfd",
+            "author": {
+                "id": "312cb428-1589-4068-9aeb-a5561731afa1",
+                "displayName": "kt",
+                "first_name": "",
+                "last_name": "",
+                "email": "",
+                "bio": "asdfsadf",
+                "host": "http://127.0.0.1:8000",
+                "github": "",
+                "url": "http://127.0.0.1:8000"
+            },
+            "visibility": "PUBLIC",
+            "published": "2016-11-27T20:18:52.032556Z",
+            "contentType": "text/plain",
+            "comments": []
+        },
+        {
+            "id": "160e09e3-4794-4ede-9ae8-79d118163861",
+            "title": "sadfsafd",
+            "source": "http://192.168.33.10:8000/posts/?size=12",
+            "origin": "http://192.168.33.10:8000/posts/160e09e3-4794-4ede-9ae8-79d118163861",
+            "description": "asdfsdfsadf",
+            "content": "w3er234",
+            "category": "gbfd",
+            "author": {
+                "id": "312cb428-1589-4068-9aeb-a5561731afa1",
+                "displayName": "kt",
+                "first_name": "",
+                "last_name": "",
+                "email": "",
+                "bio": "asdfsadf",
+                "host": "http://127.0.0.1:8000",
+                "github": "",
+                "url": "http://127.0.0.1:8000"
+            },
+            "visibility": "PUBLIC",
+            "published": "2016-11-27T20:18:53.700228Z",
+            "contentType": "text/plain",
+            "comments": [
+                {
+                    "id": "a4ad0b28-13b1-45e9-b7bb-392d766b50d0",
+                    "guid": "a4ad0b28-13b1-45e9-b7bb-392d766b50d0",
+                    "comment": "Posting to Remote post from remote",
+                    "author": {
+                        "id": "f85493c3-f1bf-4d7e-99c2-ed4e099dc9c1",
+                        "displayName": "http://cmput404f16t04dev.herokuapp.com/api/author/f85493c3-f1bf-4d7e-99c2-ed4e099dc9c1/__walnuts",
+                        "first_name": "",
+                        "last_name": "",
+                        "email": "",
+                        "bio": null,
+                        "host": "http://cmput404f16t04dev.herokuapp.com/api",
+                        "github": null,
+                        "url": "http://cmput404f16t04dev.herokuapp.com/api/author/f85493c3-f1bf-4d7e-99c2-ed4e099dc9c1/"
+                    },
+                    "pubDate": "2016-11-29T09:29:25.079637Z",
+                    "published": "2016-11-29T09:29:25.079637Z",
+                    "post": "160e09e3-4794-4ede-9ae8-79d118163861",
+                    "contentType": "text/markdown",
+                    "foreign_post": null
+                }
+            ]
+        },
+        {
+            "id": "515dbb29-63d0-4236-b3a7-63a00b27b149",
+            "title": "asdfsadf",
+            "source": "http://192.168.33.10:8000/posts",
+            "origin": "http://192.168.33.10:8000/posts515dbb29-63d0-4236-b3a7-63a00b27b149",
+            "description": "asdfasdf",
+            "content": "asdfasdf",
+            "category": "asdfsadf",
+            "author": {
+                "id": "312cb428-1589-4068-9aeb-a5561731afa1",
+                "displayName": "kt",
+                "first_name": "",
+                "last_name": "",
+                "email": "",
+                "bio": "asdfsadf",
+                "host": "http://127.0.0.1:8000",
+                "github": "",
+                "url": "http://127.0.0.1:8000"
+            },
+            "visibility": "PUBLIC",
+            "published": "2016-11-30T06:48:06.068433Z",
+            "contentType": "text/plain",
+            "comments": []
+        },
+        {
+            "id": "7748aac9-1e6b-4682-aa8e-8c0017ea7d37",
+            "title": "asdfsadf",
+            "source": "http://192.168.33.10:8000/posts",
+            "origin": "http://192.168.33.10:8000/posts/7748aac9-1e6b-4682-aa8e-8c0017ea7d37",
+            "description": "asdfasdf",
+            "content": "asdfasdf",
+            "category": "asdfsadf",
+            "author": {
+                "id": "312cb428-1589-4068-9aeb-a5561731afa1",
+                "displayName": "kt",
+                "first_name": "",
+                "last_name": "",
+                "email": "",
+                "bio": "asdfsadf",
+                "host": "http://127.0.0.1:8000",
+                "github": "",
+                "url": "http://127.0.0.1:8000"
+            },
+            "visibility": "PUBLIC",
+            "published": "2016-11-30T06:48:19.684885Z",
+            "contentType": "text/plain",
+            "comments": []
+        },
+        {
+            "id": "bc98fa37-0c56-413f-9451-8ce35c8b1b34",
+            "title": "asdfsadf",
+            "source": "http://192.168.33.10:8000/posts/",
+            "origin": "http://192.168.33.10:8000/posts/bc98fa37-0c56-413f-9451-8ce35c8b1b34",
+            "description": "asdfasdf",
+            "content": "asdfasdf",
+            "category": "asdfsadf",
+            "author": {
+                "id": "312cb428-1589-4068-9aeb-a5561731afa1",
+                "displayName": "kt",
+                "first_name": "",
+                "last_name": "",
+                "email": "",
+                "bio": "asdfsadf",
+                "host": "http://127.0.0.1:8000",
+                "github": "",
+                "url": "http://127.0.0.1:8000"
+            },
+            "visibility": "PUBLIC",
+            "published": "2016-11-30T06:48:24.259877Z",
+            "contentType": "text/plain",
+            "comments": []
+        }
+    ],
+    "next": null,
+    "query": "posts",
+    "size": 20,
+    "previous": null
 }
 ```
   </p>
