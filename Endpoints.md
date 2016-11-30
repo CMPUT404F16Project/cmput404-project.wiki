@@ -766,19 +766,122 @@ Authorization: Basic a3Q6a3Q=
 ```html
 GET http://api-bloggyblog404.herokuapp.com/posts/15d6a961-952a-495b-bdba-0ecb8d299b17/comments
 Authorization: Basic a3Q6a3Q=
-{  
-   "query":"addComment",
-   "post":"http://192.168.33.10:8000/posts/73f9845b-e70d-46c9-9f31-1d41b2f4bdd7/comments/",
-   "comment":{  
-      "author":{  
-         "displayName":"admin",
-         "host":"http://192.168.33.10:8000/",
-         "id":"db34ca31-8f4d-48d7-a769-62550dc74ae2"
-      },
-      "comment":"asdfsadfsadf",
-      "contentType":"text/x-markdown"
-   }
+```
+  </p>
+</details>
+----
+
+<details>
+  <summary>Example Response</summary>
+  <p>
+```json
+{
+    "size": 20,
+    "count": 4,
+    "next": null,
+    "comments": [
+        {
+            "id": "1fa46c21-c50b-46dd-9127-de6d94b7a33a",
+            "guid": "1fa46c21-c50b-46dd-9127-de6d94b7a33a",
+            "comment": "# Markdown, will ya?",
+            "author": {
+                "id": "c5a83b1f-e201-40fd-8762-6c8a9a6f1b9f",
+                "displayName": "http://cmput404f16t04dev.herokuapp.com/api/author/c5a83b1f-e201-40fd-8762-6c8a9a6f1b9f/__cierra",
+                "first_name": "",
+                "last_name": "",
+                "email": "",
+                "bio": null,
+                "host": "http://cmput404f16t04dev.herokuapp.com/api",
+                "github": "http://http://github.com/torvalds",
+                "url": "http://cmput404f16t04dev.herokuapp.com/api/author/c5a83b1f-e201-40fd-8762-6c8a9a6f1b9f/"
+            },
+            "pubDate": "2016-11-30T05:31:27.277723Z",
+            "published": "2016-11-30T05:31:27.277723Z",
+            "post": "15d6a961-952a-495b-bdba-0ecb8d299b17",
+            "contentType": "text/x-markdown",
+            "foreign_post": null
+        },
+        {
+            "id": "6550810c-a6cc-4e89-a1c3-8d110e280268",
+            "guid": "6550810c-a6cc-4e89-a1c3-8d110e280268",
+            "comment": "# Markdown, will ya?",
+            "author": {
+                "id": "c5a83b1f-e201-40fd-8762-6c8a9a6f1b9f",
+                "displayName": "http://cmput404f16t04dev.herokuapp.com/api/author/c5a83b1f-e201-40fd-8762-6c8a9a6f1b9f/__cierra",
+                "first_name": "",
+                "last_name": "",
+                "email": "",
+                "bio": null,
+                "host": "http://cmput404f16t04dev.herokuapp.com/api",
+                "github": "http://http://github.com/torvalds",
+                "url": "http://cmput404f16t04dev.herokuapp.com/api/author/c5a83b1f-e201-40fd-8762-6c8a9a6f1b9f/"
+            },
+            "pubDate": "2016-11-30T05:31:27.288249Z",
+            "published": "2016-11-30T05:31:27.288249Z",
+            "post": "15d6a961-952a-495b-bdba-0ecb8d299b17",
+            "contentType": "text/x-markdown",
+            "foreign_post": null
+        },
+        {
+            "id": "6016cf02-a6a8-4462-8f5a-e811abaf7848",
+            "guid": "6016cf02-a6a8-4462-8f5a-e811abaf7848",
+            "comment": "Normal text",
+            "author": {
+                "id": "c5a83b1f-e201-40fd-8762-6c8a9a6f1b9f",
+                "displayName": "http://cmput404f16t04dev.herokuapp.com/api/author/c5a83b1f-e201-40fd-8762-6c8a9a6f1b9f/__cierra",
+                "first_name": "",
+                "last_name": "",
+                "email": "",
+                "bio": null,
+                "host": "http://cmput404f16t04dev.herokuapp.com/api",
+                "github": "http://http://github.com/torvalds",
+                "url": "http://cmput404f16t04dev.herokuapp.com/api/author/c5a83b1f-e201-40fd-8762-6c8a9a6f1b9f/"
+            },
+            "pubDate": "2016-11-30T05:31:37.727280Z",
+            "published": "2016-11-30T05:31:37.727280Z",
+            "post": "15d6a961-952a-495b-bdba-0ecb8d299b17",
+            "contentType": "text/x-markdown",
+            "foreign_post": null
+        },
+        {
+            "id": "66df2d83-da26-4318-8622-4d2720cdb7d5",
+            "guid": "66df2d83-da26-4318-8622-4d2720cdb7d5",
+            "comment": "That's pretty cool",
+            "author": {
+                "id": "0cc8bbf7-76c7-482e-bf34-17c3d155a048",
+                "displayName": "http://cmput404f16t04dev.herokuapp.com/api/author/0cc8bbf7-76c7-482e-bf34-17c3d155a048/__cashews",
+                "first_name": "",
+                "last_name": "",
+                "email": "",
+                "bio": null,
+                "host": "http://cmput404f16t04dev.herokuapp.com/api",
+                "github": "",
+                "url": "http://cmput404f16t04dev.herokuapp.com/api/author/0cc8bbf7-76c7-482e-bf34-17c3d155a048/"
+            },
+            "pubDate": "2016-11-30T05:15:43.279235Z",
+            "published": "2016-11-30T05:15:43.279235Z",
+            "post": "15d6a961-952a-495b-bdba-0ecb8d299b17",
+            "contentType": "text/plain",
+            "foreign_post": null
+        }
+    ],
+    "previous": null,
+    "query": "comments"
 }
+```
+  </p>
+</details>
+----
+
+####GET /post/<postID>/comments
+- Send authentication credentials and receive comment
+
+<details>
+  <summary>Example Request</summary>
+  <p>
+```html
+GET http://api-bloggyblog404.herokuapp.com/posts/15d6a961-952a-495b-bdba-0ecb8d299b17/comments
+Authorization: Basic a3Q6a3Q=
 ```
   </p>
 </details>
