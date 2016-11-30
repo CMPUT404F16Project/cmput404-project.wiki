@@ -42,6 +42,8 @@
 
 ### Demo Script
 ---------------
+0. Introduce our team. 
+    * Josh, Philip, Xuping, Kevin, and Alice
 1. First show our official demo video, which showcases most of the UI features, such as 
     * sign up
     * make posts with images hosted on our server in markdown/simple text
@@ -59,8 +61,8 @@
 
 3. Admin demo: 
     * Users administration
-    * Nodes administration
     * [![IMAGE TEXT STUFF](https://i.vimeocdn.com/video/605396166_260x146.jpg)](https://vimeo.com/193643907)
+    * Nodes administration - add/delete + authentication (xuping or kevin)
 
 4. Remote Interactions Demo:
     * Befriend remote authors
